@@ -1,1 +1,6 @@
 .DS_Store
+ai-production/veo/refs/
+*.tmp
+# Generated clips are ignored. This does not affect files already tracked
+# (clips/S01.mp4 and marea-brava-teaser.mp4 stay tracked).
+ai-production/veo/clips/*.mp4

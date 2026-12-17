@@ -19,6 +19,10 @@ video** (see `ai-production/`).
 | `scripts/` | Full teleplays, Ep 1–13 |
 | `ai-production/character-sheets.md` | AI character design + voices + consistency control |
 | `ai-production/shot-prompts/` | Shot-by-shot Veo 3 generation packages (pilot first) |
+| `ai-production/character-ref-batch.md` | Batch of character reference image prompts |
+| `ai-production/shot-prompts/teaser-ES.md` | Spanish version of the teaser prompts |
+| `ai-production/shot-prompts/teaser-daily-plan.md` | Day-by-day plan for generating the teaser |
+| `ai-production/veo/` | Teaser generation: `generate_teaser.py`, `shots.json`, `assemble.sh`, `clips/` (generated clips) and the assembled `marea-brava-teaser.mp4` |
 
 ## Episodes
 
@@ -51,3 +55,20 @@ the `ai-production/` pipeline: lock character reference images, generate
 shots in Veo 3, voice in ElevenLabs, score in Suno, assemble in DaVinci
 Resolve. Full AI, no humans — rough at feature length today; a 3–5 min
 pilot teaser is achievable now.
+
+## Generating the teaser
+`ai-production/veo/generate_teaser.py` generates one Veo clip per shot in `shots.json` through the Gemini API and saves it to `ai-production/veo/clips/`. Shots that already exist are skipped.
+
+```
+pip install google-genai
+export GEMINI_API_KEY=your_key    # GOOGLE_API_KEY also works
+cd ai-production/veo
+python generate_teaser.py S19     # test one shot first
+python generate_teaser.py         # all shots
+./assemble.sh                     # needs ffmpeg; joins S01 to S22
+```
+
+Every clip costs money and needs a billed API key. As its own header says, the script has not been verified against a live key. The `VEO_MODEL` environment variable overrides the default model.
+
+## Rights
+The story, scripts and prompts are all rights reserved; there is no `LICENSE` file. The video clips are AI-generated.
